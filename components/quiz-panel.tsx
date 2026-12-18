@@ -6,18 +6,26 @@ import { cardsFor as day1Cards, questionsFor as day1Questions } from "@/lib/day1
 import { cardsFor as day2Cards, questionsFor as day2Questions } from "@/lib/day2";
 import { cardsFor as day3Cards, questionsFor as day3Questions } from "@/lib/day3";
 import { cardsFor as day4Cards, questionsFor as day4Questions } from "@/lib/day4";
+import { cardsFor as day5Cards, questionsFor as day5Questions } from "@/lib/day5";
+import { cardsFor as day6Cards, questionsFor as day6Questions } from "@/lib/day6";
+import { cardsFor as day7Cards, questionsFor as day7Questions } from "@/lib/day7";
+import { cardsFor as day8Cards, questionsFor as day8Questions } from "@/lib/day8";
 import type { DayId } from "@/lib/days";
 import { shellCopy } from "@/lib/i18n/shell";
 import { useLocale, type Locale } from "@/lib/locale";
 import { progressStore } from "@/lib/progress";
 
-type ContentDay = "day1" | "day2" | "day3" | "day4";
+type ContentDay = "day1" | "day2" | "day3" | "day4" | "day5" | "day6" | "day7" | "day8";
 
 const questionBanks = {
   day1: day1Questions,
   day2: day2Questions,
   day3: day3Questions,
   day4: day4Questions,
+  day5: day5Questions,
+  day6: day6Questions,
+  day7: day7Questions,
+  day8: day8Questions,
 } as const;
 
 const cardBanks = {
@@ -25,6 +33,10 @@ const cardBanks = {
   day2: day2Cards,
   day3: day3Cards,
   day4: day4Cards,
+  day5: day5Cards,
+  day6: day6Cards,
+  day7: day7Cards,
+  day8: day8Cards,
 } as const;
 
 function asContentDay(day: string): ContentDay {

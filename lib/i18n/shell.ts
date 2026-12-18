@@ -87,7 +87,7 @@ const ko: ShellCopy = {
   clear: "읽은 표시 지우기",
   print: "인쇄",
   comingSoon: "아직 열리지 않은 일차",
-  comingBody: "1~4일차가 열려 있습니다. 5~10일차는 같은 형식으로 이어서 업데이트됩니다.",
+  comingBody: "1~8일차가 열려 있습니다. 9~10일차는 같은 형식으로 이어서 업데이트됩니다.",
   days: dayNav("ko"),
   day1: {
     kicker: "1일차 교재 · 12/11",
@@ -139,28 +139,54 @@ const ko: ShellCopy = {
     ],
   },
   day5: {
-    kicker: "5일차 · 12/15",
+    kicker: "5일차 교재 · 12/15",
     short: "5일차",
-    title: "윤리·편향·환각",
-    sections: roadmapSectionsKo,
+    title: "AITECH 5일차",
+    sections: [
+      { id: "open", label: "오늘 지도" },
+      { id: "bias", label: "편향" },
+      { id: "hallucination", label: "환각·컷오프" },
+      { id: "privacy", label: "PII" },
+      { id: "governance", label: "거버넌스" },
+      { id: "quiz", label: "미니 퀴즈" },
+    ],
   },
   day6: {
-    kicker: "6일차 · 12/16",
+    kicker: "6일차 교재 · 12/16",
     short: "6일차",
-    title: "데이터 분석",
-    sections: roadmapSectionsKo,
+    title: "AITECH 6일차",
+    sections: [
+      { id: "open", label: "오늘 지도" },
+      { id: "clean", label: "정제·표준화" },
+      { id: "eda", label: "EDA" },
+      { id: "traps", label: "두 함정" },
+      { id: "research", label: "초안" },
+      { id: "quiz", label: "미니 퀴즈" },
+    ],
   },
   day7: {
-    kicker: "7일차 · 12/17",
+    kicker: "7일차 교재 · 12/17",
     short: "7일차",
-    title: "개발과 자동화",
-    sections: roadmapSectionsKo,
+    title: "AITECH 7일차",
+    sections: [
+      { id: "open", label: "오늘 지도" },
+      { id: "sdlc", label: "SDLC" },
+      { id: "concepts", label: "뼈대·가짜 데이터" },
+      { id: "caution", label: "맹신 금지" },
+      { id: "quiz", label: "미니 퀴즈" },
+    ],
   },
   day8: {
-    kicker: "8일차 · 12/18",
+    kicker: "8일차 교재 · 12/18",
     short: "8일차",
-    title: "API·디버깅",
-    sections: roadmapSectionsKo,
+    title: "AITECH 8일차",
+    sections: [
+      { id: "open", label: "오늘 지도" },
+      { id: "api", label: "API" },
+      { id: "debug", label: "디버깅" },
+      { id: "cicd", label: "CI/CD" },
+      { id: "quiz", label: "미니 퀴즈" },
+    ],
   },
   day9: {
     kicker: "9일차 · 12/19",
@@ -187,21 +213,27 @@ const ko: ShellCopy = {
     wrongOnly: "오답만 다시",
     best: (best, total) => `이 브라우저에서 가장 높았던 점수 ${best} / ${total}`,
     score: (day) =>
-      day === "day2"
-        ? "2일차 점수"
-        : day === "day3"
-          ? "3일차 점수"
-          : day === "day4"
-            ? "4일차 점수"
-            : "1일차 점수",
+      ({
+        day1: "1일차 점수",
+        day2: "2일차 점수",
+        day3: "3일차 점수",
+        day4: "4일차 점수",
+        day5: "5일차 점수",
+        day6: "6일차 점수",
+        day7: "7일차 점수",
+        day8: "8일차 점수",
+      })[day] ?? "1일차 점수",
     perfect: (day) =>
-      day === "day2"
-        ? "이번 라운드를 모두 맞혔다. RAG는 오픈북, 파인튜닝은 뇌 훈련—내일 한 번 더 말하면 된다."
-        : day === "day3"
-          ? "이번 라운드를 모두 맞혔다. 4재료·퓨샷·CoT·출처 제약만 내일 한 번 더 말하면 된다."
-          : day === "day4"
-            ? "이번 라운드를 모두 맞혔다. 간접 인젝션·최소 권한·데이터 오염만 내일 한 번 더 말하면 된다."
-            : "이번 라운드를 모두 맞혔다. 로컬 AI·토큰·클라우드 vs 로컬만 내일 한 번 더 말하면 된다.",
+      ({
+        day1: "이번 라운드를 모두 맞혔다. 로컬 AI·토큰·클라우드 vs 로컬만 내일 한 번 더 말하면 된다.",
+        day2: "이번 라운드를 모두 맞혔다. RAG는 오픈북, 파인튜닝은 뇌 훈련—내일 한 번 더 말하면 된다.",
+        day3: "이번 라운드를 모두 맞혔다. 4재료·퓨샷·CoT·출처 제약만 내일 한 번 더 말하면 된다.",
+        day4: "이번 라운드를 모두 맞혔다. 간접 인젝션·최소 권한·데이터 오염만 내일 한 번 더 말하면 된다.",
+        day5: "이번 라운드를 모두 맞혔다. 마스킹·설명 가능성·사람 책임만 내일 한 번 더 말하면 된다.",
+        day6: "이번 라운드를 모두 맞혔다. 집계 편향·상관은 인과가 아님·날짜 표준화만 내일 한 번 더 말하면 된다.",
+        day7: "이번 라운드를 모두 맞혔다. 합성 데이터·스캐폴딩·사람 리뷰만 내일 한 번 더 말하면 된다.",
+        day8: "이번 라운드를 모두 맞혔다. 코드로 추출·디버그 증거 4가지·회귀 테스트 먼저만 내일 한 번 더 말하면 된다.",
+      })[day] ?? "이번 라운드를 모두 맞혔다.",
     again: "틀린 문항의 해설이 오늘 장의 핵심이다. 오답만 다시 풀면 그 문장이 남는다.",
   },
 };
@@ -217,7 +249,7 @@ const en: ShellCopy = {
   clear: "Clear read marks",
   print: "Print",
   comingSoon: "This day is not open yet",
-  comingBody: "Days 1–4 are live. Days 5–10 will follow in the same format.",
+  comingBody: "Days 1–8 are live. Days 9–10 will follow in the same format.",
   days: dayNav("en"),
   day1: {
     kicker: "Day 1 notes · Dec 11",
@@ -269,28 +301,54 @@ const en: ShellCopy = {
     ],
   },
   day5: {
-    kicker: "Day 5 · Dec 15",
+    kicker: "Day 5 notes · Dec 15",
     short: "Day 5",
-    title: "Ethics, bias, hallucination",
-    sections: roadmapSectionsEn,
+    title: "AITECH Day 5",
+    sections: [
+      { id: "open", label: "Today’s map" },
+      { id: "bias", label: "Bias" },
+      { id: "hallucination", label: "Hallucination" },
+      { id: "privacy", label: "PII" },
+      { id: "governance", label: "Governance" },
+      { id: "quiz", label: "Mini quiz" },
+    ],
   },
   day6: {
-    kicker: "Day 6 · Dec 16",
+    kicker: "Day 6 notes · Dec 16",
     short: "Day 6",
-    title: "Data research",
-    sections: roadmapSectionsEn,
+    title: "AITECH Day 6",
+    sections: [
+      { id: "open", label: "Today’s map" },
+      { id: "clean", label: "Clean & standardize" },
+      { id: "eda", label: "EDA" },
+      { id: "traps", label: "Two traps" },
+      { id: "research", label: "Drafts" },
+      { id: "quiz", label: "Mini quiz" },
+    ],
   },
   day7: {
-    kicker: "Day 7 · Dec 17",
+    kicker: "Day 7 notes · Dec 17",
     short: "Day 7",
-    title: "Dev & automation",
-    sections: roadmapSectionsEn,
+    title: "AITECH Day 7",
+    sections: [
+      { id: "open", label: "Today’s map" },
+      { id: "sdlc", label: "SDLC" },
+      { id: "concepts", label: "Scaffold & fake data" },
+      { id: "caution", label: "No blind trust" },
+      { id: "quiz", label: "Mini quiz" },
+    ],
   },
   day8: {
-    kicker: "Day 8 · Dec 18",
+    kicker: "Day 8 notes · Dec 18",
     short: "Day 8",
-    title: "API & debugging",
-    sections: roadmapSectionsEn,
+    title: "AITECH Day 8",
+    sections: [
+      { id: "open", label: "Today’s map" },
+      { id: "api", label: "API" },
+      { id: "debug", label: "Debugging" },
+      { id: "cicd", label: "CI/CD" },
+      { id: "quiz", label: "Mini quiz" },
+    ],
   },
   day9: {
     kicker: "Day 9 · Dec 19",
@@ -317,21 +375,27 @@ const en: ShellCopy = {
     wrongOnly: "Retry missed",
     best: (best, total) => `Best score in this browser: ${best} / ${total}`,
     score: (day) =>
-      day === "day2"
-        ? "Day 2 score"
-        : day === "day3"
-          ? "Day 3 score"
-          : day === "day4"
-            ? "Day 4 score"
-            : "Day 1 score",
+      ({
+        day1: "Day 1 score",
+        day2: "Day 2 score",
+        day3: "Day 3 score",
+        day4: "Day 4 score",
+        day5: "Day 5 score",
+        day6: "Day 6 score",
+        day7: "Day 7 score",
+        day8: "Day 8 score",
+      })[day] ?? "Day 1 score",
     perfect: (day) =>
-      day === "day2"
-        ? "You got this round. RAG is open book, fine-tuning rewires the brain—say it once more tomorrow."
-        : day === "day3"
-          ? "You got this round. Four ingredients, few-shot, CoT, and citation constraints—say them once more tomorrow."
-          : day === "day4"
-            ? "You got this round. Indirect injection, least privilege, and data poisoning—say them once more tomorrow."
-            : "You got this round. Say local AI, tokens, and cloud vs local once more tomorrow.",
+      ({
+        day1: "You got this round. Say local AI, tokens, and cloud vs local once more tomorrow.",
+        day2: "You got this round. RAG is open book, fine-tuning rewires the brain—say it once more tomorrow.",
+        day3: "You got this round. Four ingredients, few-shot, CoT, and citation constraints—say them once more tomorrow.",
+        day4: "You got this round. Indirect injection, least privilege, and data poisoning—say them once more tomorrow.",
+        day5: "You got this round. Masking, explainability, and human accountability—say them once more tomorrow.",
+        day6: "You got this round. Aggregation bias, correlation is not cause, and date standardization—say them once more tomorrow.",
+        day7: "You got this round. Synthetic data, scaffolding, and human review—say them once more tomorrow.",
+        day8: "You got this round. Parse in code, four debug clues, and regression tests first—say them once more tomorrow.",
+      })[day] ?? "You got this round.",
     again: "The explanation on a miss is today's point. Retry only those and the sentence sticks.",
   },
 };
