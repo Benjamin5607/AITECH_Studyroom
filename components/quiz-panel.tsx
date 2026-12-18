@@ -5,29 +5,44 @@ import { Button } from "@/components/ui/button";
 import { cardsFor as day1Cards, questionsFor as day1Questions } from "@/lib/day1";
 import { cardsFor as day2Cards, questionsFor as day2Questions } from "@/lib/day2";
 import { cardsFor as day3Cards, questionsFor as day3Questions } from "@/lib/day3";
+import { cardsFor as day4Cards, questionsFor as day4Questions } from "@/lib/day4";
 import type { DayId } from "@/lib/days";
 import { shellCopy } from "@/lib/i18n/shell";
 import { useLocale, type Locale } from "@/lib/locale";
 import { progressStore } from "@/lib/progress";
 
-type ContentDay = "day1" | "day2" | "day3";
+type ContentDay = "day1" | "day2" | "day3" | "day4";
+
+const questionBanks = {
+  day1: day1Questions,
+  day2: day2Questions,
+  day3: day3Questions,
+  day4: day4Questions,
+} as const;
+
+const cardBanks = {
+  day1: day1Cards,
+  day2: day2Cards,
+  day3: day3Cards,
+  day4: day4Cards,
+} as const;
+
+function asContentDay(day: string): ContentDay {
+  return day in questionBanks ? (day as ContentDay) : "day1";
+}
 
 function questionsForDay(day: ContentDay, locale: Locale) {
-  if (day === "day2") return day2Questions(locale);
-  if (day === "day3") return day3Questions(locale);
-  return day1Questions(locale);
+  return questionBanks[day](locale);
 }
 
 function cardsForDay(day: ContentDay, locale: Locale) {
-  if (day === "day2") return day2Cards(locale);
-  if (day === "day3") return day3Cards(locale);
-  return day1Cards(locale);
+  return cardBanks[day](locale);
 }
 
 export function Flashcards({ day = "day1" }: { day?: ContentDay | DayId | string }) {
   const { locale } = useLocale();
   const copy = shellCopy(locale).quiz;
-  const contentDay = (["day1", "day2", "day3"].includes(day) ? day : "day1") as ContentDay;
+  const contentDay = asContentDay(day);
   const deck = cardsForDay(contentDay, locale);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
@@ -93,7 +108,7 @@ export function Flashcards({ day = "day1" }: { day?: ContentDay | DayId | string
 export function Quiz({ day = "day1" }: { day?: ContentDay | DayId | string }) {
   const { locale } = useLocale();
   const copy = shellCopy(locale).quiz;
-  const contentDay = (["day1", "day2", "day3"].includes(day) ? day : "day1") as ContentDay;
+  const contentDay = asContentDay(day);
   const bank = questionsForDay(contentDay, locale);
   const store = progressStore(contentDay);
   const fullDeck = bank.map((_, index) => index);

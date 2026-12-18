@@ -5,10 +5,9 @@ import type { DayId } from "@/lib/days";
 import { shellCopy } from "@/lib/i18n/shell";
 import { useLocale } from "@/lib/locale";
 
-type ClosedDay = Exclude<DayId, "day1" | "day2" | "day3">;
+type ClosedDay = Exclude<DayId, "day1" | "day2" | "day3" | "day4">;
 
 const focusByDay: Record<ClosedDay, { ko: string; en: string }> = {
-  day4: { ko: "AI 보안과 프롬프트 인젝션 방어", en: "AI security and prompt injection" },
   day5: { ko: "윤리, 편향, 환각, 프라이버시", en: "Ethics, bias, hallucination, privacy" },
   day6: { ko: "EDA와 집계 편향", en: "EDA and aggregation bias" },
   day7: { ko: "SDLC와 AI 코드 생성", en: "SDLC and AI code generation" },
@@ -50,6 +49,12 @@ export function ComingSoon({ day }: { day: ClosedDay }) {
           className="inline-flex rounded-full bg-paper px-4 py-2 text-sm font-semibold ring-1 ring-foreground/10"
         >
           {locale === "en" ? "Open Day 3" : "3일차 열기"}
+        </Link>
+        <Link
+          href="/day/4/"
+          className="inline-flex rounded-full bg-paper px-4 py-2 text-sm font-semibold ring-1 ring-foreground/10"
+        >
+          {locale === "en" ? "Open Day 4" : "4일차 열기"}
         </Link>
       </div>
       <div id="quiz" className="sr-only">

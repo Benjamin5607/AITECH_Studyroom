@@ -1,5 +1,6 @@
 "use client";
 
+import { StudyArt } from "@/components/study-figure";
 import { useLocale } from "@/lib/locale";
 
 const copy = {
@@ -79,6 +80,18 @@ export function PromptRecipeHero() {
   const { locale } = useLocale();
   const t = copy[locale];
   return (
+    <div>
+      <StudyArt
+        file="day3-prompt.jpg"
+        alt={t.recipeTitle}
+        kicker={t.recipeKicker}
+        title={t.recipeTitle}
+        chips={[
+          { label: t.weak },
+          { label: t.strong },
+          ...t.ingredients.map((item) => ({ label: item.name, body: item.tip })),
+        ]}
+      />
     <div className="relative my-6 overflow-hidden rounded-[28px] bg-[#0b1c24]">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_25%,rgba(56,178,172,0.35),transparent_45%),radial-gradient(circle_at_80%_15%,rgba(251,191,36,0.25),transparent_40%),linear-gradient(160deg,#0b1c24,#123844_55%,#1a3328)]" />
       <div className="relative px-5 py-8 sm:px-8">
@@ -107,6 +120,7 @@ export function PromptRecipeHero() {
         </div>
       </div>
     </div>
+    </div>
   );
 }
 
@@ -114,6 +128,14 @@ export function ThreeTechniquesVisual() {
   const { locale } = useLocale();
   const t = copy[locale];
   return (
+    <div>
+      <StudyArt
+        file="day3-techniques.jpg"
+        alt={t.techniquesTitle}
+        kicker={t.techniquesKicker}
+        title={t.techniquesTitle}
+        chips={t.techniques.map((item) => ({ label: item.name, body: `${item.metaphor} · ${item.when}` }))}
+      />
     <div className="my-6 overflow-hidden rounded-[28px] bg-gradient-to-br from-[#0f2f3a] via-[#1a4d5c] to-[#0d3b2e] px-5 py-6 text-white sm:px-8">
       <p className="text-xs font-semibold tracking-[0.18em] text-teal-200/90">{t.techniquesKicker}</p>
       <p className="mt-2 text-xl font-bold">{t.techniquesTitle}</p>
@@ -152,6 +174,7 @@ export function ThreeTechniquesVisual() {
           </div>
         ))}
       </div>
+    </div>
     </div>
   );
 }

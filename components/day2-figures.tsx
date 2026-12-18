@@ -1,5 +1,6 @@
 "use client";
 
+import { StudyArt } from "@/components/study-figure";
 import { useLocale } from "@/lib/locale";
 
 const copy = {
@@ -114,6 +115,14 @@ export function RagPipeline() {
   const { locale } = useLocale();
   const t = copy[locale];
   return (
+    <div>
+      <StudyArt
+        file="day2-rag.jpg"
+        alt={t.ragTitle}
+        kicker={t.ragKicker}
+        title={t.ragTitle}
+        chips={t.steps.map((step) => ({ label: step.title, body: step.body }))}
+      />
     <div className="my-6 overflow-hidden rounded-[28px] bg-gradient-to-br from-[#0f2f3a] via-[#1a4d5c] to-[#0d3b2e] px-5 py-6 text-white sm:px-8">
       <p className="text-xs font-semibold tracking-[0.18em] text-teal-200/90">{t.ragKicker}</p>
       <p className="mt-2 text-xl font-bold">{t.ragTitle}</p>
@@ -133,6 +142,7 @@ export function RagPipeline() {
       <div className="rag-flow mt-5 hidden h-1.5 overflow-hidden rounded-full bg-white/10 md:block">
         <div className="rag-flow-bar h-full w-1/3 rounded-full bg-emerald-300/90" />
       </div>
+    </div>
     </div>
   );
 }
@@ -217,6 +227,15 @@ export function RagVsFtSplit() {
   const t = copy[locale];
   return (
     <div className="my-6">
+      <StudyArt
+        file="day2-compare.jpg"
+        alt={`${t.ragSide}. ${t.ftSide}`}
+        kicker={t.compareKicker}
+        chips={[
+          { label: t.ragSide, body: t.ragSideBody },
+          { label: t.ftSide, body: t.ftSideBody },
+        ]}
+      />
       <p className="mb-3 text-xs font-bold tracking-wide text-[#1a6b7a]">{t.compareKicker}</p>
       <div className="grid gap-3 md:grid-cols-2">
         <div className="cloud-rise rounded-[28px] bg-[#e8f4f7] px-5 py-6 ring-1 ring-[#9ec9d4]">

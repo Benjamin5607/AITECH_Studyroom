@@ -87,7 +87,7 @@ const ko: ShellCopy = {
   clear: "읽은 표시 지우기",
   print: "인쇄",
   comingSoon: "아직 열리지 않은 일차",
-  comingBody: "1~3일차가 열려 있습니다. 4~10일차는 같은 형식으로 이어서 업데이트됩니다.",
+  comingBody: "1~4일차가 열려 있습니다. 5~10일차는 같은 형식으로 이어서 업데이트됩니다.",
   days: dayNav("ko"),
   day1: {
     kicker: "1일차 교재 · 12/11",
@@ -127,10 +127,16 @@ const ko: ShellCopy = {
     ],
   },
   day4: {
-    kicker: "4일차 · 12/14",
+    kicker: "4일차 교재 · 12/14",
     short: "4일차",
-    title: "AI 보안",
-    sections: roadmapSectionsKo,
+    title: "AITECH 4일차",
+    sections: [
+      { id: "open", label: "말장난 해킹" },
+      { id: "kinds", label: "직접 vs 간접" },
+      { id: "cousins", label: "짝꿍 공격" },
+      { id: "shields", label: "4가지 방패" },
+      { id: "quiz", label: "미니 퀴즈" },
+    ],
   },
   day5: {
     kicker: "5일차 · 12/15",
@@ -181,13 +187,21 @@ const ko: ShellCopy = {
     wrongOnly: "오답만 다시",
     best: (best, total) => `이 브라우저에서 가장 높았던 점수 ${best} / ${total}`,
     score: (day) =>
-      day === "day2" ? "2일차 점수" : day === "day3" ? "3일차 점수" : "1일차 점수",
+      day === "day2"
+        ? "2일차 점수"
+        : day === "day3"
+          ? "3일차 점수"
+          : day === "day4"
+            ? "4일차 점수"
+            : "1일차 점수",
     perfect: (day) =>
       day === "day2"
         ? "이번 라운드를 모두 맞혔다. RAG는 오픈북, 파인튜닝은 뇌 훈련—내일 한 번 더 말하면 된다."
         : day === "day3"
           ? "이번 라운드를 모두 맞혔다. 4재료·퓨샷·CoT·출처 제약만 내일 한 번 더 말하면 된다."
-          : "이번 라운드를 모두 맞혔다. 로컬 AI·토큰·클라우드 vs 로컬만 내일 한 번 더 말하면 된다.",
+          : day === "day4"
+            ? "이번 라운드를 모두 맞혔다. 간접 인젝션·최소 권한·데이터 오염만 내일 한 번 더 말하면 된다."
+            : "이번 라운드를 모두 맞혔다. 로컬 AI·토큰·클라우드 vs 로컬만 내일 한 번 더 말하면 된다.",
     again: "틀린 문항의 해설이 오늘 장의 핵심이다. 오답만 다시 풀면 그 문장이 남는다.",
   },
 };
@@ -203,7 +217,7 @@ const en: ShellCopy = {
   clear: "Clear read marks",
   print: "Print",
   comingSoon: "This day is not open yet",
-  comingBody: "Days 1–3 are live. Days 4–10 will follow in the same format.",
+  comingBody: "Days 1–4 are live. Days 5–10 will follow in the same format.",
   days: dayNav("en"),
   day1: {
     kicker: "Day 1 notes · Dec 11",
@@ -243,10 +257,16 @@ const en: ShellCopy = {
     ],
   },
   day4: {
-    kicker: "Day 4 · Dec 14",
+    kicker: "Day 4 notes · Dec 14",
     short: "Day 4",
-    title: "AI security",
-    sections: roadmapSectionsEn,
+    title: "AITECH Day 4",
+    sections: [
+      { id: "open", label: "Word-trick hack" },
+      { id: "kinds", label: "Direct vs indirect" },
+      { id: "cousins", label: "Look-alike attacks" },
+      { id: "shields", label: "Four shields" },
+      { id: "quiz", label: "Mini quiz" },
+    ],
   },
   day5: {
     kicker: "Day 5 · Dec 15",
@@ -297,13 +317,21 @@ const en: ShellCopy = {
     wrongOnly: "Retry missed",
     best: (best, total) => `Best score in this browser: ${best} / ${total}`,
     score: (day) =>
-      day === "day2" ? "Day 2 score" : day === "day3" ? "Day 3 score" : "Day 1 score",
+      day === "day2"
+        ? "Day 2 score"
+        : day === "day3"
+          ? "Day 3 score"
+          : day === "day4"
+            ? "Day 4 score"
+            : "Day 1 score",
     perfect: (day) =>
       day === "day2"
         ? "You got this round. RAG is open book, fine-tuning rewires the brain—say it once more tomorrow."
         : day === "day3"
           ? "You got this round. Four ingredients, few-shot, CoT, and citation constraints—say them once more tomorrow."
-          : "You got this round. Say local AI, tokens, and cloud vs local once more tomorrow.",
+          : day === "day4"
+            ? "You got this round. Indirect injection, least privilege, and data poisoning—say them once more tomorrow."
+            : "You got this round. Say local AI, tokens, and cloud vs local once more tomorrow.",
     again: "The explanation on a miss is today's point. Retry only those and the sentence sticks.",
   },
 };
