@@ -182,6 +182,63 @@
   animation-delay: 0.1s;
 }
 
+@keyframes rag-flow {
+  0% {
+    transform: translateX(-10%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.rag-flow-bar {
+  animation: rag-flow 2.4s ease-in-out infinite;
+}
+
+@keyframes embed-dot {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.embed-dot {
+  animation: embed-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes ground-pin {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.ground-pin {
+  animation: ground-pin 2s ease-in-out infinite;
+}
+
+@keyframes temp-needle {
+  0%,
+  100% {
+    transform: rotate(-35deg);
+  }
+  50% {
+    transform: rotate(40deg);
+  }
+}
+
+.temp-needle {
+  animation: temp-needle 3.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -192,7 +249,11 @@
   .type-line,
   .noise-fade,
   .cloud-rise,
-  .local-rise {
+  .local-rise,
+  .rag-flow-bar,
+  .embed-dot,
+  .ground-pin,
+  .temp-needle {
     animation: none;
   }
 }

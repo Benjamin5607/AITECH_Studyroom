@@ -5,9 +5,9 @@ import type { DayId } from "@/lib/days";
 import { shellCopy } from "@/lib/i18n/shell";
 import { useLocale } from "@/lib/locale";
 
-const focusByDay: Record<Exclude<DayId, "day1">, { ko: string; en: string }> = {
-  day2: { ko: "RAG(검색 증강 생성) vs 파인튜닝", en: "RAG vs fine-tuning" },
-  day3: { ko: "좋은 프롬프트 구조와 멀티모달", en: "Prompt structure and multimodal" },
+type ClosedDay = Exclude<DayId, "day1" | "day2" | "day3">;
+
+const focusByDay: Record<ClosedDay, { ko: string; en: string }> = {
   day4: { ko: "AI 보안과 프롬프트 인젝션 방어", en: "AI security and prompt injection" },
   day5: { ko: "윤리, 편향, 환각, 프라이버시", en: "Ethics, bias, hallucination, privacy" },
   day6: { ko: "EDA와 집계 편향", en: "EDA and aggregation bias" },
@@ -17,7 +17,7 @@ const focusByDay: Record<Exclude<DayId, "day1">, { ko: string; en: string }> = {
   day10: { ko: "전 범위 함정 포인트와 최종 점검", en: "Trap review and final check" },
 };
 
-export function ComingSoon({ day }: { day: Exclude<DayId, "day1"> }) {
+export function ComingSoon({ day }: { day: ClosedDay }) {
   const { locale } = useLocale();
   const copy = shellCopy(locale);
   const page = copy[day];
@@ -32,12 +32,26 @@ export function ComingSoon({ day }: { day: Exclude<DayId, "day1"> }) {
         <p className="text-xs font-bold tracking-wide text-muted-foreground">{copy.comingSoon}</p>
         <p className="mt-2 font-semibold">{focus}</p>
       </div>
-      <Link
-        href="/"
-        className="mt-8 inline-flex rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
-      >
-        {locale === "en" ? "Open Day 1" : "1일차 열기"}
-      </Link>
+      <div className="mt-8 flex flex-wrap gap-2">
+        <Link
+          href="/"
+          className="inline-flex rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
+        >
+          {locale === "en" ? "Open Day 1" : "1일차 열기"}
+        </Link>
+        <Link
+          href="/day/2/"
+          className="inline-flex rounded-full bg-paper px-4 py-2 text-sm font-semibold ring-1 ring-foreground/10"
+        >
+          {locale === "en" ? "Open Day 2" : "2일차 열기"}
+        </Link>
+        <Link
+          href="/day/3/"
+          className="inline-flex rounded-full bg-paper px-4 py-2 text-sm font-semibold ring-1 ring-foreground/10"
+        >
+          {locale === "en" ? "Open Day 3" : "3일차 열기"}
+        </Link>
+      </div>
       <div id="quiz" className="sr-only">
         quiz placeholder
       </div>

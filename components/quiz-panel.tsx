@@ -1,18 +1,42 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { cardsFor as day1Cards, questionsFor as day1Questions } from "@/lib/day1";
+import { cardsFor as day2Cards, questionsFor as day2Questions } from "@/lib/day2";
+import { cardsFor as day3Cards, questionsFor as day3Questions } from "@/lib/day3";
+import type { DayId } from "@/lib/days";
 import { shellCopy } from "@/lib/i18n/shell";
-import { useLocale } from "@/lib/locale";
+import { useLocale, type Locale } from "@/lib/locale";
 import { progressStore } from "@/lib/progress";
 
-export function Flashcards({ day = "day1" }: { day?: string }) {
+type ContentDay = "day1" | "day2" | "day3";
+
+function questionsForDay(day: ContentDay, locale: Locale) {
+  if (day === "day2") return day2Questions(locale);
+  if (day === "day3") return day3Questions(locale);
+  return day1Questions(locale);
+}
+
+function cardsForDay(day: ContentDay, locale: Locale) {
+  if (day === "day2") return day2Cards(locale);
+  if (day === "day3") return day3Cards(locale);
+  return day1Cards(locale);
+}
+
+export function Flashcards({ day = "day1" }: { day?: ContentDay | DayId | string }) {
   const { locale } = useLocale();
   const copy = shellCopy(locale).quiz;
-  const deck = day1Cards(locale);
+  const contentDay = (["day1", "day2", "day3"].includes(day) ? day : "day1") as ContentDay;
+  const deck = cardsForDay(contentDay, locale);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
+
+  useEffect(() => {
+    setIndex(0);
+    setFlipped(false);
+  }, [locale, contentDay]);
+
   const card = deck[index] ?? deck[0];
 
   return (
@@ -66,11 +90,12 @@ export function Flashcards({ day = "day1" }: { day?: string }) {
   );
 }
 
-export function Quiz({ day = "day1" }: { day?: string }) {
+export function Quiz({ day = "day1" }: { day?: ContentDay | DayId | string }) {
   const { locale } = useLocale();
   const copy = shellCopy(locale).quiz;
-  const bank = day1Questions(locale);
-  const store = progressStore(day);
+  const contentDay = (["day1", "day2", "day3"].includes(day) ? day : "day1") as ContentDay;
+  const bank = questionsForDay(contentDay, locale);
+  const store = progressStore(contentDay);
   const fullDeck = bank.map((_, index) => index);
   const [deck, setDeck] = useState<number[]>(fullDeck);
   const [cursor, setCursor] = useState(0);
@@ -80,7 +105,16 @@ export function Quiz({ day = "day1" }: { day?: string }) {
   const [done, setDone] = useState(false);
   const best = useSyncExternalStore(store.subscribe, store.getBest, store.getServerBest);
 
-  const question = bank[deck[cursor]];
+  useEffect(() => {
+    setDeck(bank.map((_, index) => index));
+    setCursor(0);
+    setPicked(null);
+    setCorrect(0);
+    setMissed([]);
+    setDone(false);
+  }, [locale, contentDay, bank.length]);
+
+  const question = bank[deck[cursor]] ?? bank[0];
   const total = deck.length;
 
   function choose(choice: number) {
@@ -142,16 +176,16 @@ export function Quiz({ day = "day1" }: { day?: string }) {
       <div>
         {printed}
         <div className="print:hidden rounded-2xl bg-paper p-5 ring-1 ring-foreground/10">
-          <p className="text-sm text-muted-foreground">{copy.score(day)}</p>
+          <p className="text-sm text-muted-foreground">{copy.score(contentDay)}</p>
           <p className="mt-1 text-4xl font-bold tabular-nums">
             {correct}
             <span className="text-xl font-semibold text-muted-foreground"> / {total}</span>
           </p>
           <p className="mt-3 text-sm leading-6">
-            {correct === total ? copy.perfect(day) : copy.again}
+            {correct === total ? copy.perfect(contentDay) : copy.again}
           </p>
           {best !== null ? (
-            <p className="mt-2 text-sm text-muted-foreground">{copy.best(best, total)}</p>
+            <p className="mt-2 text-sm text-muted-foreground">{copy.best(best, bank.length)}</p>
           ) : null}
           <div className="mt-4 flex flex-wrap gap-2">
             <Button type="button" onClick={() => retry(false)}>

@@ -87,7 +87,7 @@ const ko: ShellCopy = {
   clear: "읽은 표시 지우기",
   print: "인쇄",
   comingSoon: "아직 열리지 않은 일차",
-  comingBody: "오늘은 1일차만 열려 있습니다. 2~10일차는 같은 형식으로 이어서 업데이트됩니다.",
+  comingBody: "1~3일차가 열려 있습니다. 4~10일차는 같은 형식으로 이어서 업데이트됩니다.",
   days: dayNav("ko"),
   day1: {
     kicker: "1일차 교재 · 12/11",
@@ -102,16 +102,29 @@ const ko: ShellCopy = {
     ],
   },
   day2: {
-    kicker: "2일차 · 12/12",
+    kicker: "2일차 교재 · 12/12",
     short: "2일차",
-    title: "RAG vs 파인튜닝",
-    sections: roadmapSectionsKo,
+    title: "AITECH 2일차",
+    sections: [
+      { id: "open", label: "오늘 지도" },
+      { id: "why", label: "왜 따로 공부?" },
+      { id: "rag", label: "RAG 오픈북" },
+      { id: "finetune", label: "파인튜닝" },
+      { id: "compare", label: "비교·선택" },
+      { id: "quiz", label: "미니 퀴즈" },
+    ],
   },
   day3: {
-    kicker: "3일차 · 12/13",
+    kicker: "3일차 교재 · 12/13",
     short: "3일차",
-    title: "프롬프트 엔지니어링",
-    sections: roadmapSectionsKo,
+    title: "AITECH 3일차",
+    sections: [
+      { id: "open", label: "오늘 지도" },
+      { id: "recipe", label: "4가지 재료" },
+      { id: "techniques", label: "3대 기법" },
+      { id: "core", label: "온도·시스템" },
+      { id: "quiz", label: "미니 퀴즈" },
+    ],
   },
   day4: {
     kicker: "4일차 · 12/14",
@@ -167,9 +180,14 @@ const ko: ShellCopy = {
     restart: "처음부터 다시",
     wrongOnly: "오답만 다시",
     best: (best, total) => `이 브라우저에서 가장 높았던 점수 ${best} / ${total}`,
-    score: () => "1일차 점수",
-    perfect: () =>
-      "이번 라운드를 모두 맞혔다. 로컬 AI·토큰·클라우드 vs 로컬만 내일 한 번 더 말하면 된다.",
+    score: (day) =>
+      day === "day2" ? "2일차 점수" : day === "day3" ? "3일차 점수" : "1일차 점수",
+    perfect: (day) =>
+      day === "day2"
+        ? "이번 라운드를 모두 맞혔다. RAG는 오픈북, 파인튜닝은 뇌 훈련—내일 한 번 더 말하면 된다."
+        : day === "day3"
+          ? "이번 라운드를 모두 맞혔다. 4재료·퓨샷·CoT·출처 제약만 내일 한 번 더 말하면 된다."
+          : "이번 라운드를 모두 맞혔다. 로컬 AI·토큰·클라우드 vs 로컬만 내일 한 번 더 말하면 된다.",
     again: "틀린 문항의 해설이 오늘 장의 핵심이다. 오답만 다시 풀면 그 문장이 남는다.",
   },
 };
@@ -185,7 +203,7 @@ const en: ShellCopy = {
   clear: "Clear read marks",
   print: "Print",
   comingSoon: "This day is not open yet",
-  comingBody: "Only Day 1 is live today. Days 2–10 will follow in the same format.",
+  comingBody: "Days 1–3 are live. Days 4–10 will follow in the same format.",
   days: dayNav("en"),
   day1: {
     kicker: "Day 1 notes · Dec 11",
@@ -200,16 +218,29 @@ const en: ShellCopy = {
     ],
   },
   day2: {
-    kicker: "Day 2 · Dec 12",
+    kicker: "Day 2 notes · Dec 12",
     short: "Day 2",
-    title: "RAG vs fine-tuning",
-    sections: roadmapSectionsEn,
+    title: "AITECH Day 2",
+    sections: [
+      { id: "open", label: "Today’s map" },
+      { id: "why", label: "Why extra study?" },
+      { id: "rag", label: "RAG open book" },
+      { id: "finetune", label: "Fine-tuning" },
+      { id: "compare", label: "Compare & choose" },
+      { id: "quiz", label: "Mini quiz" },
+    ],
   },
   day3: {
-    kicker: "Day 3 · Dec 13",
+    kicker: "Day 3 notes · Dec 13",
     short: "Day 3",
-    title: "Prompt engineering",
-    sections: roadmapSectionsEn,
+    title: "AITECH Day 3",
+    sections: [
+      { id: "open", label: "Today’s map" },
+      { id: "recipe", label: "Four ingredients" },
+      { id: "techniques", label: "Three techniques" },
+      { id: "core", label: "Temp & system" },
+      { id: "quiz", label: "Mini quiz" },
+    ],
   },
   day4: {
     kicker: "Day 4 · Dec 14",
@@ -265,9 +296,14 @@ const en: ShellCopy = {
     restart: "Start over",
     wrongOnly: "Retry missed",
     best: (best, total) => `Best score in this browser: ${best} / ${total}`,
-    score: () => "Day 1 score",
-    perfect: () =>
-      "You got this round. Say local AI, tokens, and cloud vs local once more tomorrow.",
+    score: (day) =>
+      day === "day2" ? "Day 2 score" : day === "day3" ? "Day 3 score" : "Day 1 score",
+    perfect: (day) =>
+      day === "day2"
+        ? "You got this round. RAG is open book, fine-tuning rewires the brain—say it once more tomorrow."
+        : day === "day3"
+          ? "You got this round. Four ingredients, few-shot, CoT, and citation constraints—say them once more tomorrow."
+          : "You got this round. Say local AI, tokens, and cloud vs local once more tomorrow.",
     again: "The explanation on a miss is today's point. Retry only those and the sentence sticks.",
   },
 };
